@@ -9,7 +9,7 @@
 			"minimumReleaseAge": "1 day"
 		}
 	],
-	"schedule": ["* 2-5 * * *"],
+	"schedule": ["* 2-5 * * 1"],
 	"timezone": "Europe/London",
 	"rebaseWhen": "conflicted",
 	"lockFileMaintenance": {
