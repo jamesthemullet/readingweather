@@ -26,7 +26,7 @@ describe('hooks handle', () => {
 		});
 
 		expect(response.headers.get('cache-control')).toBe(
-			'public, max-age=300, stale-while-revalidate=60'
+			'public, max-age=300, s-maxage=300, stale-while-revalidate=60'
 		);
 	});
 
@@ -37,7 +37,7 @@ describe('hooks handle', () => {
 		});
 
 		expect(response.headers.get('cache-control')).toBe(
-			'public, max-age=3600, stale-while-revalidate=300'
+			'public, max-age=3600, s-maxage=3600, stale-while-revalidate=300'
 		);
 	});
 
@@ -48,7 +48,7 @@ describe('hooks handle', () => {
 		});
 
 		expect(response.headers.get('cache-control')).toBe(
-			'public, max-age=600, stale-while-revalidate=120'
+			'public, max-age=600, s-maxage=600, stale-while-revalidate=120'
 		);
 	});
 
@@ -59,7 +59,7 @@ describe('hooks handle', () => {
 		});
 
 		expect(response.headers.get('cache-control')).toBe(
-			'public, max-age=300, stale-while-revalidate=60'
+			'public, max-age=300, s-maxage=300, stale-while-revalidate=60'
 		);
 	});
 

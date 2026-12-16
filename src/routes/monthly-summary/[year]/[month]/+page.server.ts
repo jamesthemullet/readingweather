@@ -17,7 +17,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	const cacheKey = `monthly-summary-${year}-${month}`;
 	const cached = getCache<MonthlySummary>(cacheKey);
 	if (cached) {
-		setHeaders({ 'cache-control': 'public, max-age=31536000, immutable' });
+		setHeaders({ 'cache-control': 'public, max-age=31536000, s-maxage=31536000, immutable' });
 		return { summary: cached };
 	}
 
@@ -29,7 +29,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	try {
 		const summary = await fetchMonthlySummary(year, month);
 		setCache(cacheKey, summary, SUMMARY_CACHE_TTL_MS);
-		setHeaders({ 'cache-control': 'public, max-age=31536000, immutable' });
+		setHeaders({ 'cache-control': 'public, max-age=31536000, s-maxage=31536000, immutable' });
 		return { summary };
 	} catch (fetchErr) {
 		if (fetchErr instanceof Error && fetchErr.message.includes('fully completed months')) {
