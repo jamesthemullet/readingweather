@@ -4,7 +4,6 @@ package-lock.json
 
 # Output
 .output
-.vercel
 .netlify
 .wrangler
 /.svelte-kit
@@ -24,7 +23,6 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-.vercel
 .svelte-kit
 .claude/settings.local.json
 
