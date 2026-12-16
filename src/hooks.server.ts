@@ -24,9 +24,9 @@ const securityHeaders = {
 	'Content-Security-Policy': [
 		"default-src 'self'",
 
-		// Scripts: own origin + Google Analytics/GTM + AdSense
+		// Scripts: own origin + Google Analytics/GTM + AdSense + Cloudflare Web Analytics
 		// unsafe-inline is required by the GTM initialisation snippet
-		"script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google-analytics.com https://googleads.g.doubleclick.net",
+		"script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com",
 
 		// Styles: own origin; unsafe-inline needed for Svelte's scoped styles
 		"style-src 'self' 'unsafe-inline'",
@@ -41,7 +41,7 @@ const securityHeaders = {
 		"frame-src https://ko-fi.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
 
 		// Fetch/XHR: own origin + WordPress GraphQL backend + Analytics beacons
-		"connect-src 'self' https://blog.readingweather.co.uk https://www.google-analytics.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://archive-api.open-meteo.com",
+		"connect-src 'self' https://cloudflareinsights.com https://blog.readingweather.co.uk https://www.google-analytics.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://archive-api.open-meteo.com",
 
 		// Disallow <object>, <embed>, <applet>
 		"object-src 'none'",
@@ -54,7 +54,20 @@ const securityHeaders = {
 	].join('; ')
 };
 
+// Cloudflare's edge cache for this data centre. Workers don't cache rendered pages on their own,
+// so without this every page view would re-run the server code (and the upstream API calls).
+// Undefined outside Cloudflare (Node, tests, vite dev), where caching is simply skipped.
+function edgeCache(): Cache | undefined {
+	return (globalThis as { caches?: { default?: Cache } }).caches?.default;
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
+	const cache = event.request.method === 'GET' ? edgeCache() : undefined;
+	if (cache) {
+		const cached = await cache.match(event.request);
+		if (cached) return cached;
+	}
+
 	const response = await resolve(event);
 	const { pathname } = event.url;
 
@@ -77,6 +90,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 	// /about, /useful-links, /photographs are prerendered and served as static files
+
+	// Store successful responses that allow shared caching; the Cache API honours s-maxage.
+	if (cache && response.status === 200 && /s-maxage=\d+/.test(response.headers.get('cache-control') ?? '')) {
+		await cache.put(event.request, response.clone());
+	}
 
 	return response;
 };
