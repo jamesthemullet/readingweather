@@ -61,7 +61,7 @@ describe('monthly-summary/[year]/[month] load', () => {
 		expect(result).toEqual({ summary: mockSummary });
 		expect(fetchMonthlySummary).toHaveBeenCalledWith(2026, 6);
 		expect(event.setHeaders).toHaveBeenCalledWith({
-			'cache-control': 'public, max-age=31536000, immutable'
+			'cache-control': 'public, max-age=31536000, s-maxage=31536000, immutable'
 		});
 	});
 

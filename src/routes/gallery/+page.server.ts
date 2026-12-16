@@ -85,7 +85,7 @@ export const load: PageServerLoad = async ({ url, fetch, setHeaders }) => {
 	const cached = getCache<GroupedMonth[]>(cacheKey);
 
 	if (cached) {
-		setHeaders({ 'cache-control': 'public, max-age=3600' });
+		setHeaders({ 'cache-control': 'public, max-age=3600, s-maxage=3600' });
 		return { years, selectedYear, groupedPosts: cached };
 	}
 
@@ -124,7 +124,7 @@ export const load: PageServerLoad = async ({ url, fetch, setHeaders }) => {
 		.sort((a, b) => b.month - a.month);
 
 	setCache(cacheKey, groupedPosts, CACHE_TTL_MS);
-	setHeaders({ 'cache-control': 'public, max-age=3600' });
+	setHeaders({ 'cache-control': 'public, max-age=3600, s-maxage=3600' });
 
 	return { years, selectedYear, groupedPosts };
 };
