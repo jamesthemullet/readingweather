@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handle } from './hooks.server';
 
-function makeEvent(pathname: string) {
-	return { url: new URL(`http://localhost${pathname}`) };
+function makeEvent(pathname: string, method = 'GET') {
+	const url = new URL(`http://localhost${pathname}`);
+	return { url, request: new Request(url, { method }) };
 }
 
 function makeResolve() {
@@ -136,5 +137,62 @@ describe('hooks handle', () => {
 		});
 
 		expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
+	});
+
+	describe('Cloudflare edge cache', () => {
+		function stubCache(hit?: Response) {
+			const cache = { match: vi.fn().mockResolvedValue(hit), put: vi.fn().mockResolvedValue(undefined) };
+			vi.stubGlobal('caches', { default: cache });
+			return cache;
+		}
+
+		afterEach(() => {
+			vi.unstubAllGlobals();
+		});
+
+		it('returns a cached response without rendering the page', async () => {
+			const cache = stubCache(new Response('cached'));
+			const resolve = makeResolve();
+			const response = await handle({
+				event: makeEvent('/') as Parameters<typeof handle>[0]['event'],
+				resolve
+			});
+
+			expect(await response.text()).toBe('cached');
+			expect(resolve).not.toHaveBeenCalled();
+			expect(cache.put).not.toHaveBeenCalled();
+		});
+
+		it('stores pages that allow shared caching', async () => {
+			const cache = stubCache();
+			await handle({
+				event: makeEvent('/') as Parameters<typeof handle>[0]['event'],
+				resolve: makeResolve()
+			});
+
+			expect(cache.put).toHaveBeenCalledTimes(1);
+		});
+
+		it('does not store responses without s-maxage', async () => {
+			const cache = stubCache();
+			await handle({
+				event: makeEvent('/api/records') as Parameters<typeof handle>[0]['event'],
+				resolve: makeResolve()
+			});
+
+			expect(cache.put).not.toHaveBeenCalled();
+		});
+
+		it('skips the cache for non-GET requests', async () => {
+			const cache = stubCache(new Response('cached'));
+			const response = await handle({
+				event: makeEvent('/', 'POST') as Parameters<typeof handle>[0]['event'],
+				resolve: makeResolve()
+			});
+
+			expect(await response.text()).toBe('ok');
+			expect(cache.match).not.toHaveBeenCalled();
+			expect(cache.put).not.toHaveBeenCalled();
+		});
 	});
 });
