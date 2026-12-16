@@ -1,4 +1,3 @@
-import autoAdapter from '@sveltejs/adapter-auto';
 import cloudflareAdapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -47,9 +46,7 @@ export default defineConfig({
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			// Vercel still builds this repo until the domain moves to Cloudflare, so keep its adapter there.
-			// Remove adapter-auto (and this check) once the Vercel project is gone.
-			adapter: process.env.VERCEL ? autoAdapter() : cloudflareAdapter(),
+			adapter: cloudflareAdapter(),
 			alias: {
 				$lib: 'src/lib'
 			},
