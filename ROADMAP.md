@@ -55,5 +55,19 @@ live and no WordPress credentials are needed. Merging the PR publishes the verdi
   Run it by hand once for each past forecast whose season has already ended, so the feature
   launches with a full back catalogue.
 
+## Yarn 4 migration — *Tech debt*
+
+Yarn 1 is frozen (security fixes only), and Cloudflare Workers Builds defaults to Yarn 4. Until this
+is done, a Cloudflare build needs `"packageManager": "yarn@1.22.22"` to stay on Yarn 1. Migrate the repo.
+**Wait until the trial run in croydon-chicken-mile has landed cleanly**, then follow the same steps.
+
+- [ ] Switch to Yarn 4 in one PR: `corepack enable` + `yarn set version stable`; add `.yarnrc.yml` with
+  `nodeLinker: node-modules` (not Plug'n'Play); set `packageManager` to the exact Yarn 4 version; replace
+  glob `resolutions` keys (`**/pkg` → `pkg`); regenerate `yarn.lock`; in CI run `corepack enable`
+  before install and change `--frozen-lockfile` to `--immutable`. The lockfile diff is big but mechanical,
+  so keep everything else out of this PR. Check that install, build, lint and tests pass locally and on the
+  hosting build.
+- [ ] Update docs and scripts for Yarn 4 commands (`yarn upgrade` → `yarn up`, README setup steps).
+
 ---
 *Reading Weather — product roadmap, 15 December 2026*
