@@ -11,6 +11,28 @@ Everything below is scored against four jobs:
 Every feature is broken into a **PR sequence** — each step small enough for a human to review in
 about 15 minutes. Genuinely atomic changes are left as one PR. Tick a step off once its PR merges.
 
+## P1 — Daily weather data snapshot — *Reliability, Speed, Tech debt*
+
+Every weather feature (records, monthly summary, streak, week in history, weekly digest, date lookup)
+calls Open-Meteo's archive API while the visitor waits, several of them for every day since 1940.
+Open-Meteo counts a long date range as many requests, so a few uncached page loads can use up the
+free daily allowance. On Cloudflare these routes time out or return 502, and `/records` takes ~50s on
+a cold render. The archive only gains new days once a day, so fetch it once a day instead.
+
+**How it works.** A small separate Cloudflare Worker runs on a daily Cron Trigger. It fetches the full
+daily history for Reading since 1940 in one request (max/min temperature, rain, sunshine, daylight,
+wind, weather code), stores it, and serves it as one cached JSON file. The site fetches that file and
+works everything out from it, so visitors never wait on Open-Meteo. It doesn't depend on where the
+site is hosted.
+
+- [ ] **Data Worker.** New Worker in the repo (e.g. `workers/weather-data/`) with a daily cron that
+  fetches the history, stores it (KV or R2) and serves it with long cache headers. **(human)** Create
+  its Cloudflare project.
+- [ ] **Records and monthly summary** read the snapshot instead of Open-Meteo (the two heaviest routes).
+- [ ] **Streak, week in history and weekly digest** read the snapshot.
+- [ ] **Date lookup** uses the snapshot's daily weather code instead of hourly codes; remove the
+  now-unused Open-Meteo fetch helpers and the `archive-api.open-meteo.com` CSP entry.
+
 ## Now (ship in weeks — reuses existing infra)
 
 ### 1. Record structured data — *Acquisition, SEO*

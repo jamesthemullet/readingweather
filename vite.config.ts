@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-auto';
+import cloudflareAdapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { svelteTesting } from '@testing-library/svelte/vite';
@@ -14,7 +14,7 @@ export default defineConfig({
 	},
 	ssr: {
 		// sanitize-html is CommonJS and require()s ESM-only deps (htmlparser2 and
-		// its parser stack). Vercel's function runtime can't require() ESM
+		// its parser stack). The server runtime can't require() ESM
 		// (ERR_REQUIRE_ESM), which 500s every SSR'd page, so bundle the whole
 		// chain into the server build instead of leaving it to runtime require().
 		noExternal: [
@@ -46,7 +46,7 @@ export default defineConfig({
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter(),
+			adapter: cloudflareAdapter(),
 			alias: {
 				$lib: 'src/lib'
 			},
