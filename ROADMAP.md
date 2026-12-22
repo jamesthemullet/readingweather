@@ -58,11 +58,11 @@ judgement part: what was predicted, what was called right, what was missed, and 
 10. It **opens a PR** adding a verdict data file, so a human reads every verdict before it goes
 live and no WordPress credentials are needed. Merging the PR publishes the verdict.
 
-- [ ] **Season stats script.** `yarn verdict:stats <post-slug>` works out the season and year from
+- [x] **Season stats script.** `yarn verdict:stats <post-slug>` works out the season and year from
   the post. It prints JSON with the actual mean max/min temperature, total rainfall, wettest and
   hottest/coldest days, and the 1991–2020 average for each, using the Open-Meteo archive helpers
   in `src/lib/api/`. The date and season logic is a pure, tested function.
-- [ ] **Verdict data + loader.** A `ForecastVerdict` type (`slug`, `season`, `year`, `score`,
+- [x] **Verdict data + loader.** A `ForecastVerdict` type (`slug`, `season`, `year`, `score`,
   `headline`, `verdict`, `stats`, `generatedAt`) stored as JSON files under
   `src/lib/data/forecast-verdicts/<slug>.json`. Add a loader that returns the verdict for a slug,
   or nothing, plus one hand-written example verdict for tests.
