@@ -9,7 +9,9 @@ Everything below is scored against four jobs:
 - **Fun** — no metric, just delight
 
 Every feature is broken into a **PR sequence** — each step small enough for a human to review in
-about 15 minutes. Genuinely atomic changes are left as one PR. Tick a step off once its PR merges.
+about 15 minutes. Genuinely atomic changes are left as one PR. Each PR
+ticks off its own step in this file, so the tick lands when it merges. If part of a step is left over
+(e.g. a **(human)** task), split that into its own unticked step.
 
 ## P1 — Daily weather data snapshot — *Reliability, Speed, Tech debt*
 
