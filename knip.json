@@ -7,5 +7,6 @@
 	"ignoreIssues": {
 		"tsconfig.json": ["unlisted"]
 	},
-	"tags": ["-lintignore"]
+	"tags": ["-lintignore"],
+	"ignore": ["workers/**"]
 }
