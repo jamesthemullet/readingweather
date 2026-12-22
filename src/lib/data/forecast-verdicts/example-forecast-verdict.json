@@ -1,0 +1,30 @@
+{
+	"slug": "example-forecast-verdict",
+	"season": "summer",
+	"year": 2025,
+	"score": 7,
+	"headline": "Warmer and drier than predicted, but the heatwave call landed",
+	"verdict": "The forecast called for a warm, dry summer with at least one proper heatwave, and that's roughly what Reading got. Mean daytime highs came in above the 1991-2020 normal, and the single hottest day beat the forecast's headline number by less than a degree. The miss was on rainfall: the forecast expected a fairly dry summer, but the wettest day was well above what the normal would suggest, driven by one thundery weekend the forecast didn't flag.",
+	"stats": {
+		"actual": {
+			"meanTempMax": 23.4,
+			"meanTempMin": 13.1,
+			"totalRainfall": 142.6,
+			"hottestDay": 33.2,
+			"hottestDate": "2025-07-19",
+			"coldestDay": 7.8,
+			"coldestDate": "2025-06-02",
+			"wettestDay": 28.4,
+			"wettestDate": "2025-08-09"
+		},
+		"normal": {
+			"meanTempMax": 21.9,
+			"meanTempMin": 12.3,
+			"totalRainfall": 118.2,
+			"hottestDay": 29.6,
+			"coldestDay": 8.9,
+			"wettestDay": 16.7
+		}
+	},
+	"generatedAt": "2025-09-04T09:00:00.000Z"
+}
