@@ -187,6 +187,65 @@ main {
 	}
 }
 
+.forecast-verdict {
+	border: 5px solid var(--nav);
+	margin-bottom: 2rem;
+	padding: 1rem;
+	text-align: center;
+	background: var(--white);
+
+	/* biome-ignore lint/style/noDescendingSpecificity: targets .forecast-verdict h2, unrelated to main .post h2 */
+	h2 {
+		margin: 0 0 0.75rem;
+	}
+
+	.score {
+		margin: 0 0 0.5rem;
+		font-size: 1.1rem;
+	}
+
+	.headline {
+		margin: 0 0 0.5rem;
+		font-weight: bold;
+	}
+
+	.verdict-text {
+		margin: 0 0 1rem;
+		text-align: left;
+	}
+
+	.verdict-stats {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 0 auto 1rem;
+
+		caption {
+			font-size: 0.85rem;
+			color: #767676;
+			margin-bottom: 0.5rem;
+		}
+
+		th,
+		td {
+			border: 1px solid #ddd;
+			padding: 0.4rem 0.6rem;
+			font-size: 0.95rem;
+		}
+
+		thead th {
+			background: var(--nav);
+			color: var(--white);
+		}
+	}
+
+	.verdict-note {
+		font-size: 0.8rem;
+		color: #767676;
+		margin: 0;
+		font-style: italic;
+	}
+}
+
 .week-in-history {
 	border: 5px solid var(--nav);
 	margin-bottom: 2rem;
