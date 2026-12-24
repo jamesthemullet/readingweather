@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ForecastVerdict } from '$lib/data/forecast-verdicts/types';
 	import { ensureImageAltText } from '$lib/imageAlt';
 	import { injectKofiWidget } from '$lib/kofi';
 	import { sanitize } from '$lib/sanitize';
@@ -7,9 +8,10 @@
 	type Props = {
 		posts: AllPostsNode[];
 		preview?: boolean;
+		verdicts?: Record<string, ForecastVerdict>;
 	};
 
-	const { posts, preview = false }: Props = $props();
+	const { posts, preview = false, verdicts }: Props = $props();
 
 	const firstParagraph = (content: string): string => {
 		const first = content.split(/<\/?p>/).find((p) => p.trim() !== '');
@@ -37,6 +39,9 @@
 					</a>
 				{/if}
 				<h2 id="post-heading-{post.slug}"><a href="/{post.slug}">{post.title}</a></h2>
+				{#if verdicts?.[post.slug]}
+					<p class="verdict-badge">How did it go? <strong>{verdicts[post.slug].score}/10</strong></p>
+				{/if}
 			{#if preview}
 					<div class="content">{@html sanitize(ensureImageAltText(firstParagraph(post.content)))}</div>
 					<a href="/{post.slug}" class="read-more" aria-label="Read full forecast: {post.title}">Read full forecast</a>

@@ -1,7 +1,35 @@
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { ForecastVerdict } from '$lib/data/forecast-verdicts/types';
 import type { AllPostsNode } from '$lib/types';
 import PostList from './PostList.svelte';
+
+function makeVerdict(overrides: Partial<ForecastVerdict> = {}): ForecastVerdict {
+	return {
+		slug: 'sunday-forecast',
+		season: 'summer',
+		year: 2025,
+		score: 7,
+		headline: 'Headline',
+		verdict: 'Verdict text',
+		stats: {
+			actual: {
+				meanTempMax: 1,
+				meanTempMin: 1,
+				totalRainfall: 1,
+				hottestDay: 1,
+				hottestDate: '2025-01-01',
+				coldestDay: 1,
+				coldestDate: '2025-01-01',
+				wettestDay: 1,
+				wettestDate: '2025-01-01'
+			},
+			normal: { meanTempMax: 1, meanTempMin: 1, totalRainfall: 1, hottestDay: 1, coldestDay: 1, wettestDay: 1 }
+		},
+		generatedAt: '2025-01-01T00:00:00.000Z',
+		...overrides
+	};
+}
 
 function makePost(overrides: Partial<AllPostsNode> = {}): AllPostsNode {
 	return {
@@ -109,5 +137,23 @@ describe('PostList', () => {
 
 		expect(document.querySelector('script')).toBeNull();
 		expect(document.querySelector('img')?.getAttribute('onerror')).toBeNull();
+	});
+
+	it('shows a verdict badge for a post that has one', () => {
+		const posts = [makePost({ slug: 'sunday-forecast' }), makePost({ slug: 'no-verdict-forecast' })];
+		const verdicts = { 'sunday-forecast': makeVerdict({ score: 8 }) };
+
+		render(PostList, { props: { posts, verdicts } });
+
+		expect(screen.getByText('8/10')).toBeTruthy();
+		expect(screen.getAllByText('How did it go?', { exact: false })).toHaveLength(1);
+	});
+
+	it('shows no verdict badge when no verdicts are passed', () => {
+		const posts = [makePost()];
+
+		render(PostList, { props: { posts } });
+
+		expect(screen.queryByText('How did it go?', { exact: false })).toBeNull();
 	});
 });

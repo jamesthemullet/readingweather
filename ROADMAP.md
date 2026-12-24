@@ -69,7 +69,7 @@ live and no WordPress credentials are needed. Merging the PR publishes the verdi
 - [ ] **"How did it go?" panel on the post page.** On `[slug]`, if a verdict exists, show the
   score, headline and verdict text, with a small actual-vs-average table under the forecast.
   Label it clearly as a Claude-written verdict.
-- [ ] **Verdict scores on `/seasonal-forecasts`.** Show each forecast's score as a badge in the
+- [x] **Verdict scores on `/seasonal-forecasts`.** Show each forecast's score as a badge in the
   list, plus a running average ("Forecasts so far: 6.8/10").
 - [ ] **Routine prompt.** Add `docs/forecast-verdict-routine.md`, the prompt the routine follows:
   find the latest seasonal post whose season has ended and has no verdict, run

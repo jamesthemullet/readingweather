@@ -34,4 +34,26 @@ describe('seasonal-forecasts page load', () => {
 
 		await expect(load({ setHeaders: vi.fn() } as unknown as Parameters<typeof load>[0])).rejects.toThrow('Network error');
 	});
+
+	it('attaches the verdict and average score for posts that have one', async () => {
+		const verdictPost = { ...mockPost, slug: 'example-forecast-verdict' };
+		const mockResponse: SeasonalPostsResponse = { posts: { nodes: [verdictPost, mockPost] } };
+		vi.mocked(fetchGraphQL).mockResolvedValueOnce(mockResponse);
+
+		const result = await load({ setHeaders: vi.fn() } as unknown as Parameters<typeof load>[0]) as LoadResult;
+
+		expect(result.verdicts['example-forecast-verdict']).toMatchObject({ score: 7 });
+		expect(result.verdicts[mockPost.slug]).toBeUndefined();
+		expect(result.averageScore).toBe(7);
+	});
+
+	it('returns a null average score when no posts have a verdict', async () => {
+		const mockResponse: SeasonalPostsResponse = { posts: { nodes: [mockPost] } };
+		vi.mocked(fetchGraphQL).mockResolvedValueOnce(mockResponse);
+
+		const result = await load({ setHeaders: vi.fn() } as unknown as Parameters<typeof load>[0]) as LoadResult;
+
+		expect(result.verdicts).toEqual({});
+		expect(result.averageScore).toBeNull();
+	});
 });
