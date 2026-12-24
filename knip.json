@@ -7,5 +7,7 @@
 	"ignoreIssues": {
 		"tsconfig.json": ["unlisted"]
 	},
-	"tags": ["-lintignore"]
+	"tags": ["-lintignore"],
+	"ignore": ["workers/**"],
+	"ignoreFiles": ["e2e/mock-wordpress.mjs"]
 }

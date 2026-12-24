@@ -9,7 +9,9 @@ Everything below is scored against four jobs:
 - **Fun** — no metric, just delight
 
 Every feature is broken into a **PR sequence** — each step small enough for a human to review in
-about 15 minutes. Genuinely atomic changes are left as one PR. Each PR ticks off its own step in this file, so the tick lands when the PR merges.
+about 15 minutes. Genuinely atomic changes are left as one PR. Each PR
+ticks off its own step in this file, so the tick lands when it merges. If part of a step is left over
+(e.g. a **(human)** task), split that into its own unticked step.
 
 ## P1 — Daily weather data snapshot — *Reliability, Speed, Tech debt*
 
@@ -25,9 +27,10 @@ wind, weather code), stores it, and serves it as one cached JSON file. The site 
 works everything out from it, so visitors never wait on Open-Meteo. It doesn't depend on where the
 site is hosted.
 
-- [ ] **Data Worker.** New Worker in the repo (e.g. `workers/weather-data/`) with a daily cron that
-  fetches the history, stores it (KV or R2) and serves it with long cache headers. **(human)** Create
-  its Cloudflare project.
+- [x] **Data Worker.** New Worker in the repo (`workers/weather-data/`) with a daily cron that
+  fetches the history, stores it in KV and serves it with long cache headers.
+- [ ] **(human) Deploy the Data Worker.** Create its KV namespace and Cloudflare project, then deploy
+  it, following `workers/weather-data/README.md`. The steps below need it live.
 - [ ] **Records and monthly summary** read the snapshot instead of Open-Meteo (the two heaviest routes).
 - [ ] **Streak, week in history and weekly digest** read the snapshot.
 - [ ] **Date lookup** uses the snapshot's daily weather code instead of hourly codes; remove the
