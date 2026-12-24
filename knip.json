@@ -8,5 +8,6 @@
 		"tsconfig.json": ["unlisted"]
 	},
 	"tags": ["-lintignore"],
-	"ignore": ["workers/**"]
+	"ignore": ["workers/**"],
+	"ignoreFiles": ["e2e/mock-wordpress.mjs"]
 }
