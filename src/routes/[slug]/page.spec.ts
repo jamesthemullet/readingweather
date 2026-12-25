@@ -20,6 +20,7 @@ type SlugLoadResult = {
 	isLatest: boolean;
 	latestSlug: string | undefined;
 	latestSeasonalPost: SeasonalPostStub | null;
+	verdict: unknown;
 };
 
 const mockPost = {
@@ -111,5 +112,29 @@ describe('[slug] page load', () => {
 		const result = (await load({ params: { slug: 'test-post' } } as Parameters<typeof load>[0])) as SlugLoadResult;
 
 		expect(result.latestSeasonalPost).toBeNull();
+	});
+
+	it('returns null for verdict when the slug has no forecast verdict', async () => {
+		vi.mocked(fetchGraphQL)
+			.mockResolvedValueOnce({ postBy: mockPost })
+			.mockResolvedValueOnce({ posts: { nodes: [{ slug: 'test-post' }] } })
+			.mockResolvedValueOnce({ posts: { nodes: [] } });
+
+		const result = (await load({ params: { slug: 'test-post' } } as Parameters<typeof load>[0])) as SlugLoadResult;
+
+		expect(result.verdict).toBeNull();
+	});
+
+	it('returns the verdict when the slug has one', async () => {
+		vi.mocked(fetchGraphQL)
+			.mockResolvedValueOnce({ postBy: mockPost })
+			.mockResolvedValueOnce({ posts: { nodes: [{ slug: 'example-forecast-verdict' }] } })
+			.mockResolvedValueOnce({ posts: { nodes: [] } });
+
+		const result = (await load({
+			params: { slug: 'example-forecast-verdict' }
+		} as Parameters<typeof load>[0])) as SlugLoadResult;
+
+		expect(result.verdict).toMatchObject({ slug: 'example-forecast-verdict', score: 7 });
 	});
 });
