@@ -71,7 +71,7 @@ live and no WordPress credentials are needed. Merging the PR publishes the verdi
   Label it clearly as a Claude-written verdict.
 - [x] **Verdict scores on `/seasonal-forecasts`.** Show each forecast's score as a badge in the
   list, plus a running average ("Forecasts so far: 6.8/10").
-- [ ] **Routine prompt.** Add `docs/forecast-verdict-routine.md`, the prompt the routine follows:
+- [x] **Routine prompt.** Add `docs/forecast-verdict-routine.md`, the prompt the routine follows:
   find the latest seasonal post whose season has ended and has no verdict, run
   `yarn verdict:stats`, read the forecast, and write the verdict file. The tone is fair and a bit
   cheeky, and every claim must be backed by the stats. Then open a PR on a `verdict/<slug>`
