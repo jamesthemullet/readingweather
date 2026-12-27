@@ -56,4 +56,8 @@
 
 <h1>Seasonal Forecasts</h1>
 
-<PostList posts={data.posts.posts.nodes} />
+{#if data.averageScore !== null}
+	<p class="verdict-average">Forecasts so far: {data.averageScore}/10</p>
+{/if}
+
+<PostList posts={data.posts.posts.nodes} verdicts={data.verdicts} />

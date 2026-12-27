@@ -8,7 +8,10 @@ export default defineConfig({
 		// Vercel's function runtime can't require() ES modules, but modern local
 		// Node can, which hid an SSR-wide ERR_REQUIRE_ESM 500 from e2e. Disable it
 		// for the preview server so e2e runs under the same constraint as prod.
-		env: { NODE_OPTIONS: '--no-experimental-require-module' }
+		// Also preload canned WordPress responses so e2e doesn't need the live blog.
+		env: {
+			NODE_OPTIONS: '--no-experimental-require-module --import ./e2e/mock-wordpress.mjs'
+		}
 	},
 
 	use: {

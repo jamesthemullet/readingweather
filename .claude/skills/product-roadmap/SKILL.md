@@ -35,11 +35,15 @@ features:
 Plain markdown. Write directly to `ROADMAP.md` at the repo root, overwriting the previous
 version. Structure: intro + 4 goal-tag lenses (Acquisition/Engagement/Retention/Fun) →
 PR-sequence explainer → Now/Next/Later sections, each feature as `### N. Name — *Goal tags*` +
-description + PR-step checklist (`- [ ]` per step, `- [x]` once its PR has merged) → Mise en
+description + PR-step checklist (`- [ ]` per step, `- [x]` ticked in the PR that
+completes it) → Mise en
 place table (if any infra proposed) → footer `*Reading Weather — product roadmap, <date>*`.
 
 When refreshing an existing `ROADMAP.md`, keep the checked/unchecked state of steps that carry
 over, and tick any step whose change is already on `main`.
+
+When implementing a step, tick it in `ROADMAP.md` in the same PR. If part of the step is left over
+(e.g. a **(human)** task), split that into its own unticked step.
 
 ## Breaking a feature into PR steps
 
@@ -65,3 +69,4 @@ Sequence data/logic → UI → wiring, splitting wherever a step could stand alo
   `[slug]`). Rejected (PR #552): the gallery only holds each post's own featured image, so the
   link adds nothing the reader hasn't already seen.
 - Do not commit, push, or open a PR for `ROADMAP.md` changes unless the user explicitly asks.
+  Ticking a step in the PR that implements it is the exception: always include that.

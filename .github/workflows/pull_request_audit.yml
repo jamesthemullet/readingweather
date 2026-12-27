@@ -81,8 +81,6 @@ jobs:
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: yarn playwright install-deps chromium
-      - name: Build
-        run: yarn build
       - name: Run e2e tests
         run: yarn test:e2e
   axe:

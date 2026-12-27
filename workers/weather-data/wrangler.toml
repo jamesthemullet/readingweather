@@ -1,0 +1,13 @@
+name = "readingweather-weather-data"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Runs once a day — Open-Meteo's archive only gains new days once a day.
+[triggers]
+crons = ["0 6 * * *"]
+
+# TODO (human): create the KV namespace (`wrangler kv namespace create WEATHER_DATA`
+# from this directory) and replace this placeholder id with the one it prints.
+[[kv_namespaces]]
+binding = "WEATHER_DATA"
+id = "TODO-create-kv-namespace-and-paste-its-id-here"
