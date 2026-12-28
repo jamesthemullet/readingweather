@@ -1,0 +1,30 @@
+{
+	"slug": "summer-weather-forecast-2026",
+	"season": "summer",
+	"year": 2026,
+	"score": 7,
+	"headline": "Scorchio, as promised, but the downpours missed their cue",
+	"verdict": "The big call was a hotter summer than normal, and it landed with room to spare: the average high was 25.4°C against a normal 20.6°C, and the hottest day hit 35.8°C on 13 August, nearly 7°C above a typical summer's peak. The warning that early June's cool spell had a few more days in it holds up too, with the season's lowest temperature, 8.4°C, arriving on 10 June. Then there's the rain. The forecast said \"not a dry summer either\", with slightly above-average rainfall in June and July and around average in August. Reading got 114.7mm against a normal 170.9mm, about a third less than usual, and even the wettest day (18.6mm) fell short of the typical 20mm. Full marks for the sun cream, fewer for the umbrella.",
+	"stats": {
+		"actual": {
+			"meanTempMax": 25.4,
+			"meanTempMin": 14.8,
+			"totalRainfall": 114.7,
+			"hottestDay": 35.8,
+			"hottestDate": "2026-08-13",
+			"coldestDay": 8.4,
+			"coldestDate": "2026-06-10",
+			"wettestDay": 18.6,
+			"wettestDate": "2026-06-02"
+		},
+		"normal": {
+			"meanTempMax": 20.6,
+			"meanTempMin": 12.3,
+			"totalRainfall": 170.9,
+			"hottestDay": 28.9,
+			"coldestDay": 6.8,
+			"wettestDay": 20
+		}
+	},
+	"generatedAt": "2026-12-28T17:18:41.856Z"
+}
