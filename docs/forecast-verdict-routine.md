@@ -20,8 +20,10 @@ You write the quarterly "How did it go?" verdict for Reading Weather's seasonal 
 This is a SvelteKit repo; work on a new branch and open a PR, nothing more.
 
 1. Query the WordPress GraphQL endpoint (https://blog.readingweather.co.uk/graphql) for posts in
-   the "seasonal" category (see `src/lib/graphql/queries/allSeasonalPosts.ts` for the shape), and
-   work out each post's season/year with `seasonForDate` from `src/lib/api/forecastVerdictSeason.ts`.
+   the "seasonal" category. Send the query in `src/lib/graphql/queries/allSeasonalPosts.ts` exactly
+   as it is: the site's firewall can reject hand-written queries with a 403. If that query is
+   blocked too, stop and report it rather than trying to work around it. Work out each post's
+   season/year with `seasonForDate` from `src/lib/api/forecastVerdictSeason.ts`.
 
 2. Find the most recent one where:
    - the season has actually ended (`seasonDateRange` from the same file gives the season's end
@@ -30,8 +32,7 @@ This is a SvelteKit repo; work on a new branch and open a PR, nothing more.
      (`getForecastVerdict` in `src/lib/data/forecast-verdicts/loader.ts` returns `undefined` if
      there isn't one).
 
-   If every ended season already has a verdict, or the current season hasn't ended yet, stop —
-   there is nothing to do this run.
+   If no ended season is missing a verdict, stop: there is nothing to do this run.
 
 3. Run `yarn verdict:stats <post-slug>` to get the real numbers: actual mean max/min temperature,
    total rainfall, and the hottest/coldest/wettest day, each against the 1991-2020 average for
