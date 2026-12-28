@@ -20,7 +20,7 @@
 		"verdict:stats": "tsx scripts/verdict-stats.ts"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@playwright/test": "^1.49.1",
 		"@sveltejs/adapter-cloudflare": "^10.0.1",
 		"@sveltejs/kit": "^3.0.0",
