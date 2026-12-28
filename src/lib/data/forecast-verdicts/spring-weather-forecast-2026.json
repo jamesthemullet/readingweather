@@ -1,0 +1,30 @@
+{
+	"slug": "spring-weather-forecast-2026",
+	"season": "spring",
+	"year": 2026,
+	"score": 6,
+	"headline": "Right about the warmth, wrong about the wellies",
+	"verdict": "The forecast leaned warm, with well above-average temperatures in March and above-average in May, and spring delivered: the average high was 16.2°C against a normal 13.3°C. The timing had its moments too. It expected things to turn more changeable around mid-March, and the wettest day of the season was the 13th. It also saved the better weather for late May, and 25 May hit 32.1°C, nearly 9°C above a typical spring's hottest day. The rain is where it came unstuck. After a dry March, April and May were both meant to be wetter than average, but the whole season managed just 84.6mm against a normal 153.1mm, about 45% less than usual. In fairness, April came with a confidence level of 20% and May with 40%, so nobody can say they weren't warned.",
+	"stats": {
+		"actual": {
+			"meanTempMax": 16.2,
+			"meanTempMin": 6.9,
+			"totalRainfall": 84.6,
+			"hottestDay": 32.1,
+			"hottestDate": "2026-05-25",
+			"coldestDay": -0.4,
+			"coldestDate": "2026-03-22",
+			"wettestDay": 10.2,
+			"wettestDate": "2026-03-13"
+		},
+		"normal": {
+			"meanTempMax": 13.3,
+			"meanTempMin": 5.3,
+			"totalRainfall": 153.1,
+			"hottestDay": 23.3,
+			"coldestDay": -2.5,
+			"wettestDay": 16.1
+		}
+	},
+	"generatedAt": "2026-12-28T17:58:59.000Z"
+}

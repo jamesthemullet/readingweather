@@ -1,0 +1,30 @@
+{
+	"slug": "autumn-weather-forecast-2026",
+	"season": "autumn",
+	"year": 2026,
+	"score": 8,
+	"headline": "Wet, mild and very nearly on schedule",
+	"verdict": "This one read the season well. It called for a warm September, an average October and a mild, wet November, and the average high came in at 15.6°C against a normal 14.3°C. It promised heavier rain later in October, and the wettest day of the season duly turned up on 23 October with 22.3mm. The oversell was \"a very wet and windy one\": Reading got 195.2mm against a normal 180.3mm, which is about 8% more than usual, so damp rather than biblical. The other wobble was November, tipped to be very mild at times, especially in the first half. The 14th had other ideas, with the coldest low of the season at -2.8°C. Still, warmer and wetter than normal was the big picture, and that's what arrived.",
+	"stats": {
+		"actual": {
+			"meanTempMax": 15.6,
+			"meanTempMin": 8.4,
+			"totalRainfall": 195.2,
+			"hottestDay": 26.5,
+			"hottestDate": "2026-09-06",
+			"coldestDay": -2.8,
+			"coldestDate": "2026-11-14",
+			"wettestDay": 22.3,
+			"wettestDate": "2026-10-23"
+		},
+		"normal": {
+			"meanTempMax": 14.3,
+			"meanTempMin": 8,
+			"totalRainfall": 180.3,
+			"hottestDay": 23.5,
+			"coldestDay": -1.5,
+			"wettestDay": 19.7
+		}
+	},
+	"generatedAt": "2026-12-28T17:58:59.000Z"
+}
