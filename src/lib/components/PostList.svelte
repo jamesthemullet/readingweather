@@ -40,7 +40,11 @@
 				{/if}
 				<h2 id="post-heading-{post.slug}"><a href="/{post.slug}">{post.title}</a></h2>
 				{#if verdicts?.[post.slug]}
-					<p class="verdict-badge">How did it go? <strong>{verdicts[post.slug].score}/10</strong></p>
+					<p class="verdict-badge">
+						<a href="/{post.slug}#forecast-verdict-heading" aria-label="How did it go? {verdicts[post.slug].score}/10. Read Claude's analysis of {post.title}">
+							How did it go? <strong>{verdicts[post.slug].score}/10</strong> – read Claude's analysis
+						</a>
+					</p>
 				{/if}
 			{#if preview}
 					<div class="content">{@html sanitize(ensureImageAltText(firstParagraph(post.content)))}</div>

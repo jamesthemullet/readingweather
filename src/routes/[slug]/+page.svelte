@@ -2,6 +2,7 @@
 	import '../../styles/index.css';
 	import AddComment from '$lib/components/AddComment.svelte';
 	import Comments from '$lib/components/Comments.svelte';
+	import ForecastVerdict from '$lib/components/ForecastVerdict.svelte';
 	import ShareButton from '$lib/components/ShareButton.svelte';
 	import { ensureImageAltText } from '$lib/imageAlt';
 	import { injectKofiWidget } from '$lib/kofi';
@@ -159,6 +160,8 @@
 		<AddComment {postId} />
 	{/if}
 </article>
+
+<ForecastVerdict verdict={data.verdict} />
 
 {#if data.latestSeasonalPost}
 	<section class="latest-seasonal">

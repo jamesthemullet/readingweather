@@ -147,6 +147,8 @@ describe('PostList', () => {
 
 		expect(screen.getByText('8/10')).toBeTruthy();
 		expect(screen.getAllByText('How did it go?', { exact: false })).toHaveLength(1);
+		const link = screen.getByRole('link', { name: /Read Claude's analysis/ });
+		expect(link.getAttribute('href')).toBe('/sunday-forecast#forecast-verdict-heading');
 	});
 
 	it('shows no verdict badge when no verdicts are passed', () => {
