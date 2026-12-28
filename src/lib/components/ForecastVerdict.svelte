@@ -24,6 +24,9 @@
 {#if verdict}
 	<section class="forecast-verdict" aria-labelledby="forecast-verdict-heading">
 		<h2 id="forecast-verdict-heading">How did it go?</h2>
+		<p class="verdict-note">
+			Analysis by Claude, an AI model, comparing this forecast with the actual weather data.
+		</p>
 		<p class="score">Score: <strong>{verdict.score}/10</strong></p>
 		<p class="headline">{verdict.headline}</p>
 		<p class="verdict-text">{verdict.verdict}</p>
@@ -46,8 +49,5 @@
 				{/each}
 			</tbody>
 		</table>
-		<p class="verdict-note">
-			This verdict was written by Claude, checked against the actual weather data before publishing.
-		</p>
 	</section>
 {/if}

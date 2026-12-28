@@ -70,11 +70,11 @@ describe('ForecastVerdict', () => {
 		expect(screen.getByText('142.6mm')).toBeTruthy();
 	});
 
-	it('labels the verdict as Claude-written', () => {
+	it('labels the verdict as analysis by Claude', () => {
 		const verdict = makeVerdict();
 
 		render(ForecastVerdict, { props: { verdict } });
 
-		expect(screen.getByText(/written by Claude/)).toBeTruthy();
+		expect(screen.getByText(/Analysis by Claude, an AI model/)).toBeTruthy();
 	});
 });

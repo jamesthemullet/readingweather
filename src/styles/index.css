@@ -122,6 +122,10 @@ main {
 	background: var(--nav);
 	color: var(--white);
 	font-size: 0.85rem;
+
+	a {
+		color: var(--white);
+	}
 }
 
 .verdict-average {
@@ -256,7 +260,7 @@ main {
 	.verdict-note {
 		font-size: 0.8rem;
 		color: #767676;
-		margin: 0;
+		margin: 0 0 0.75rem;
 		font-style: italic;
 	}
 }
