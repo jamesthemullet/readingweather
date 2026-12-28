@@ -66,19 +66,29 @@ live and no WordPress credentials are needed. Merging the PR publishes the verdi
   `headline`, `verdict`, `stats`, `generatedAt`) stored as JSON files under
   `src/lib/data/forecast-verdicts/<slug>.json`. Add a loader that returns the verdict for a slug,
   or nothing, plus one hand-written example verdict for tests.
-- [ ] **"How did it go?" panel on the post page.** On `[slug]`, if a verdict exists, show the
+- [x] **"How did it go?" panel on the post page.** On `[slug]`, if a verdict exists, show the
   score, headline and verdict text, with a small actual-vs-average table under the forecast.
   Label it clearly as a Claude-written verdict.
 - [x] **Verdict scores on `/seasonal-forecasts`.** Show each forecast's score as a badge in the
   list, plus a running average ("Forecasts so far: 6.8/10").
-- [ ] **Routine prompt.** Add `docs/forecast-verdict-routine.md`, the prompt the routine follows:
+- [x] **Routine prompt.** Add `docs/forecast-verdict-routine.md`, the prompt the routine follows:
   find the latest seasonal post whose season has ended and has no verdict, run
   `yarn verdict:stats`, read the forecast, and write the verdict file. The tone is fair and a bit
   cheeky, and every claim must be backed by the stats. Then open a PR on a `verdict/<slug>`
   branch. Stop if a verdict already exists or the season hasn't ended.
-- [ ] **(human) Schedule the routine and backfill.** Create the scheduled routine from that prompt.
-  Run it by hand once for each past forecast whose season has already ended, so the feature
-  launches with a full back catalogue.
+- [ ] **(human) Schedule the routine.** Create the scheduled routine from that prompt.
+- [x] **Backfill the last four seasons.** Verdicts for winter 2025/26, spring 2026, summer 2026 and
+  autumn 2026.
+- [ ] **Backfill 2025 and 2024.** `autumn-weather-forecast` (2025), `summer-weather-forecast-2025`,
+  `spring-weather-forecast-2025`, `winter-weather-forecast-2024-25`,
+  `autumn-2024-seasonal-weather-forecast`, `summer-weather-forecast-2024`,
+  `spring-weather-forecast-2024`.
+- [ ] **Backfill 2023 and 2022.** `winter-weather-forecast-2023-24`, `autumn-weather-forecast-2023`,
+  `summer-weather-forecast-2023`, `spring-weather-forecast-2023`, `winter-weather-forecast-2022-23`,
+  `autumn-2022-weather-forecast`, `summer-weather-forecast-2022`, `spring-2022-weather-forecast`.
+- [ ] **Backfill 2021 and 2020.** `winter-forecast-2021-22`, `autumn-2021-weather-forecast`,
+  `spring-weather-forecast-2021`, `winter-forecast-2020-21`, `autumn-weather-forecast-2020`,
+  `seasonal-forecast-summer-2020`, `seasonal-forecast-spring-2020`.
 
 ## Yarn 4 migration — *Tech debt*
 
