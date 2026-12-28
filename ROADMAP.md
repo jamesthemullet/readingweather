@@ -66,7 +66,7 @@ live and no WordPress credentials are needed. Merging the PR publishes the verdi
   `headline`, `verdict`, `stats`, `generatedAt`) stored as JSON files under
   `src/lib/data/forecast-verdicts/<slug>.json`. Add a loader that returns the verdict for a slug,
   or nothing, plus one hand-written example verdict for tests.
-- [ ] **"How did it go?" panel on the post page.** On `[slug]`, if a verdict exists, show the
+- [x] **"How did it go?" panel on the post page.** On `[slug]`, if a verdict exists, show the
   score, headline and verdict text, with a small actual-vs-average table under the forecast.
   Label it clearly as a Claude-written verdict.
 - [x] **Verdict scores on `/seasonal-forecasts`.** Show each forecast's score as a badge in the
