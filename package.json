@@ -44,7 +44,7 @@
 		"sanitize-html": "^2.18.1"
 	},
 	"resolutions": {
-		"rollup": "^4.59.0"
+		"rollup": "^5.0.0"
 	},
 	"packageManager": "yarn@1.22.22"
 }
